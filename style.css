@@ -1,0 +1,256 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  background: #0f0f1a;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+  padding: 32px 24px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 28px;
+  color: #c0b4ff;
+}
+
+.clock {
+  text-align: center;
+  font-size: 4rem;
+  font-weight: 200;
+  letter-spacing: 4px;
+  margin-bottom: 36px;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.alarm-set {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.alarm-set input[type="time"],
+.alarm-set input[type="text"] {
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid #333;
+  background: #1a1a2e;
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.alarm-set input[type="time"]:focus,
+.alarm-set input[type="text"]:focus {
+  border-color: #7c6fe0;
+}
+
+.alarm-set input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+}
+
+.alarm-set button {
+  padding: 13px;
+  border-radius: 10px;
+  border: none;
+  background: #7c6fe0;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.alarm-set button:hover {
+  background: #9a8fe8;
+}
+
+.alarm-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.alarm-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: #1a1a2e;
+  border: 1px solid #2a2a40;
+  animation: slideIn 0.2s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.alarm-item .alarm-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.alarm-item .alarm-time {
+  font-size: 1.4rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #c0b4ff;
+}
+
+.alarm-item .alarm-label {
+  font-size: 0.82rem;
+  color: #888;
+}
+
+.alarm-item .alarm-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.toggle {
+  position: relative;
+  width: 44px;
+  height: 24px;
+}
+
+.toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: #333;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 3px;
+  top: 3px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+}
+
+.toggle input:checked + .toggle-slider {
+  background: #7c6fe0;
+}
+
+.toggle input:checked + .toggle-slider::before {
+  transform: translateX(20px);
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: #555;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 4px;
+  transition: color 0.2s;
+  line-height: 1;
+}
+
+.delete-btn:hover {
+  color: #e06e6e;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-box {
+  background: #1a1a2e;
+  border: 1px solid #7c6fe0;
+  border-radius: 20px;
+  padding: 40px 32px;
+  text-align: center;
+  width: 320px;
+  animation: popIn 0.25s ease;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.modal-icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+  animation: ring 0.5s ease infinite alternate;
+}
+
+@keyframes ring {
+  from { transform: rotate(-12deg); }
+  to   { transform: rotate(12deg); }
+}
+
+#modalTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+#modalLabel {
+  color: #aaa;
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+  min-height: 20px;
+}
+
+#stopBtn {
+  padding: 12px 36px;
+  border-radius: 10px;
+  border: none;
+  background: #7c6fe0;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#stopBtn:hover {
+  background: #9a8fe8;
+}
